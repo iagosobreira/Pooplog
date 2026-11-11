@@ -1,0 +1,46 @@
+# Dependencias (se instalan con composer install / pnpm install)
+/vendor
+/node_modules
+
+# Entorno: .env tiene la APP_KEY y es de cada máquina. .env.example SÍ se sube.
+.env
+.env.backup
+.env.production
+.env.*.local
+!.env.example
+
+# Build de Vite (se genera con pnpm run build)
+/public/build
+/public/hot
+
+# Enlace simbólico de php artisan storage:link
+/public/storage
+
+# Claves y archivos generados por Laravel
+/storage/*.key
+/storage/pail
+
+# Tests y caches de herramientas
+.phpunit.result.cache
+/.phpunit.cache
+.phpactor.json
+
+# Credenciales locales de Composer
+/auth.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editores y sistema operativo
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+Homestead.json
+Homestead.yaml
+.DS_Store
+Thumbs.db

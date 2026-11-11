@@ -23,20 +23,60 @@ La forma sigue los 7 tipos de la [escala de Bristol](https://es.wikipedia.org/wi
 
 ## Instalación
 
-Requisitos: PHP 8.2 o superior, Composer, Node.js y pnpm.
+### Requisitos
 
-```bash
-composer install
-pnpm install
+- PHP 8.2 o superior, con las extensiones `pdo_sqlite`, `mbstring`, `xml` y `curl`
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) 20 o superior y [pnpm](https://pnpm.io/)
+- Git
 
-cp .env.example .env
-php artisan key:generate
+### Pasos
 
-touch database/database.sqlite
-php artisan migrate
+1. Clona el repositorio y entra en la carpeta:
 
-pnpm run build
-```
+   ```bash
+   git clone https://gitlab.com/iagogitlab/pooplog.git
+   cd pooplog
+   ```
+
+2. Instala las dependencias de PHP y de JavaScript:
+
+   ```bash
+   composer install
+   pnpm install
+   ```
+
+3. Crea el archivo de entorno y genera la clave de la aplicación:
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   El `.env` no está en el repositorio porque es propio de cada máquina. Se crea a partir de `.env.example`.
+
+4. Crea la base de datos SQLite y sus tablas:
+
+   ```bash
+   touch database/database.sqlite
+   php artisan migrate
+   ```
+
+5. Compila los recursos del frontend:
+
+   ```bash
+   pnpm run build
+   ```
+
+6. Arranca la aplicación:
+
+   ```bash
+   composer run dev
+   ```
+
+   Abre <http://localhost:8000> y crea una cuenta desde *Register*.
+
+> **Correos:** por defecto `MAIL_MAILER=log`, así que los correos de verificación y de recuperación de contraseña no se envían. Se escriben en `storage/logs/laravel.log`, y desde ahí puedes copiar el enlace de verificación.
 
 ## Uso en desarrollo
 
