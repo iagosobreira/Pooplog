@@ -10,7 +10,7 @@ Aplicación web para registrar y analizar tus deposiciones: cuándo, de qué for
 - **Resumen**: gráficas por días del mes, por meses del año y por color, con navegación a meses y años anteriores, y la forma más habitual.
 - **Cuentas de usuario**: registro, inicio de sesión, verificación de email, recuperación de contraseña y ajustes de perfil, contraseña y apariencia.
 
-La forma sigue los 7 tipos de la [escala de Bristol](https://es.wikipedia.org/wiki/Escala_de_heces_de_Bristol), de *Bolitas duras* a *Líquida*.
+La forma sigue los 7 tipos de la [escala de Bristol](https://es.wikipedia.org/wiki/Escala_de_heces_de_Bristol), de *Trozos duros* a *Líquida*.
 
 ## Tecnologías
 
