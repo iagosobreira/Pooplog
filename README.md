@@ -23,14 +23,44 @@ La forma sigue los 7 tipos de la [escala de Bristol](https://es.wikipedia.org/wi
 
 ## Instalación
 
-### Requisitos
+### Con Docker (recomendado)
+
+Solo necesitas [Docker](https://docs.docker.com/engine/install/) con el plugin `docker compose` y Git. No hace falta instalar PHP, Composer, Node ni pnpm.
+
+```bash
+git clone https://gitlab.com/iagogitlab/pooplog.git
+cd pooplog
+docker compose up
+```
+
+La primera vez construye la imagen, instala las dependencias, crea el `.env` y la base de datos SQLite, y añade un usuario de prueba con unos meses de registros:
+
+- **Email:** `usuario@example.com`
+- **Contraseña:** `password`
+
+La aplicación queda en <http://localhost:8000>. Arranca lo mismo que `composer run dev`: el servidor de Laravel, la cola de trabajos, el visor de logs (Pail) y Vite, con recarga automática al cambiar el código.
+
+Comandos útiles:
+
+```bash
+docker compose run --rm app php artisan test       # cualquier comando de artisan
+docker compose run --rm app composer require ...   # dependencias de PHP
+docker compose run --rm vite pnpm add ...          # dependencias de JavaScript
+docker compose down                                # parar
+```
+
+> Los contenedores usan el UID y GID 1000 para que los archivos creados sean tuyos. Si tu usuario tiene otro (`id -u`), arranca con `UID=$(id -u) GID=$(id -g) docker compose up`.
+
+### Sin Docker
+
+#### Requisitos
 
 - PHP 8.2 o superior, con las extensiones `pdo_sqlite`, `mbstring`, `xml` y `curl`
 - [Composer](https://getcomposer.org/)
 - [Node.js](https://nodejs.org/) 20 o superior y [pnpm](https://pnpm.io/)
 - Git
 
-### Pasos
+#### Pasos
 
 1. Clona el repositorio y entra en la carpeta:
 
@@ -85,6 +115,8 @@ composer run dev
 ```
 
 Arranca a la vez el servidor de Laravel, la cola de trabajos, el visor de logs (Pail) y Vite. La aplicación queda en <http://localhost:8000>.
+
+Con Docker, el equivalente es `docker compose up` (ver [Con Docker](#con-docker-recomendado)).
 
 ## Tests
 

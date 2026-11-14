@@ -1,0 +1,59 @@
+# Entorno de desarrollo. Sustituye a `composer run dev`:
+#   docker compose up
+# y la aplicación queda en http://localhost:8000
+
+x-dev: &dev
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: pooplog-dev
+  user: "${UID:-1000}:${GID:-1000}"
+  environment:
+    HOME: /tmp
+    npm_config_store_dir: /pnpm-store
+  volumes:
+    - .:/app
+    - node_modules:/app/node_modules
+    - pnpm-store:/pnpm-store
+
+services:
+  # Instala dependencias, prepara .env y la base de datos, y termina.
+  setup:
+    <<: *dev
+    command: sh docker/setup.sh
+
+  app:
+    <<: *dev
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  queue:
+    <<: *dev
+    command: php artisan queue:listen --tries=1
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  vite:
+    <<: *dev
+    command: pnpm run dev --host 0.0.0.0
+    ports:
+      - "5173:5173"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  logs:
+    <<: *dev
+    command: php artisan pail --timeout=0
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+volumes:
+  node_modules:
+  pnpm-store:
