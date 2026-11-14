@@ -86,7 +86,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
     <form wire:submit="login" class="flex flex-col gap-2 text-black">
         <!-- Email Address -->
         <div class="flex flex-col gap-2">
-            <label for="email" class="font-virgil text-black bg-lime-300 w-fit p-2 rounded-lg font-black">
+            <label for="email" class="text-black bg-lime-300 w-fit p-2 rounded-lg font-black">
                 EMAIL
             </label>
             <input
@@ -108,7 +108,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         <!-- Password -->
         <div class="flex flex-col gap-2">
-            <label for="password" class="font-virgil text-black bg-lime-300 w-fit p-2 rounded-lg font-black">
+            <label for="password" class="text-black bg-lime-300 w-fit p-2 rounded-lg font-black">
                 CONTRASEÑA
             </label>
             <input

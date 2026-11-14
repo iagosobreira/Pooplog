@@ -37,8 +37,8 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
 <div class="flex flex-col gap-6 text-black bg-yellow-300 p-10 rounded-xl border-2 border-black shadow-[4px_4px_0_0_#000]">
     <div class="flex flex-col gap-5 items-center">
-        <h2 class="font-virgil text-black text-2xl bg-pink-300 w-fit p-2 rounded-lg font-black">CREAR CUENTA</h2>
-        <p class="text-black font-virgil text-center">Ingresa tus datos a continuación para crear tu cuenta</p>
+        <h2 class="text-black text-2xl bg-pink-300 w-fit p-2 rounded-lg font-black">CREAR CUENTA</h2>
+        <p class="text-black text-center">Ingresa tus datos a continuación para crear tu cuenta</p>
     </div>
     <!-- Session Status -->
     @if (session('status'))
@@ -50,7 +50,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
     <form wire:submit="register" class="flex flex-col gap-6">
         <!-- Name -->
         <div class="grid gap-2">
-            <label class="font-virgil text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="name">NOMBRE</label>
+            <label class="text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="name">NOMBRE</label>
             <input 
             class="bg-white text-black p-2 rounded-lg border border-black"
             wire:model="name" id="name" type="text" name="name" required autofocus autocomplete="name" placeholder="Full name" />
@@ -61,7 +61,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         <!-- Email Address -->
         <div class="grid gap-2">
-            <label class="font-virgil text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="email">DIRECCIÓN DE CORREO</label>
+            <label class="text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="email">DIRECCIÓN DE CORREO</label>
             <input 
             class="bg-white text-black p-2 rounded-lg border border-black"
             wire:model="email" id="email" type="email" name="email" required autocomplete="email" placeholder="email@example.com" />
@@ -72,7 +72,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         <!-- Password -->
         <div class="grid gap-2">
-            <label class="font-virgil text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="password">CONTRASEÑA</label>
+            <label class="text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="password">CONTRASEÑA</label>
             <input
                 class="bg-white text-black p-2 rounded-lg border border-black"
                 wire:model="password"
@@ -90,7 +90,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         <!-- Confirm Password -->
         <div class="grid gap-2">
-            <label class="font-virgil text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="password_confirmation">CONFIRMAR CONTRASEÑAº</label>
+            <label class="text-black bg-lime-300 w-fit p-2 rounded-lg font-black" for="password_confirmation">CONFIRMAR CONTRASEÑAº</label>
             <input
                 class="bg-white text-black p-2 rounded-lg border border-black"
                 wire:model="password_confirmation"
