@@ -14,5 +14,9 @@ export default defineConfig({
     ],
     server: {
         cors: true,
+        // Con Docker, Vite escucha en 0.0.0.0; el navegador debe pedir los recursos a localhost.
+        hmr: {
+            host: 'localhost',
+        },
     },
 });
