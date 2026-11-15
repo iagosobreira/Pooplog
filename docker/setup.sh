@@ -17,10 +17,14 @@ fi
 # Las vistas compiladas guardan rutas absolutas. Si se generaron fuera de
 # Docker apuntan a la carpeta del host, que aquí no existe (/app).
 php artisan view:clear
-php artisan optimize:clear > /dev/null
+php artisan config:clear > /dev/null
 
+# La caché vive en la base de datos, así que optimize:clear necesita que
+# exista database.sqlite con sus tablas antes de ejecutarse.
 touch database/database.sqlite
 php artisan migrate --force
+
+php artisan optimize:clear > /dev/null
 
 if [ "$(php artisan tinker --execute='echo App\Models\User::count();')" = "0" ]; then
     php artisan db:seed --class=DemoSeeder --force
