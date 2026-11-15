@@ -81,7 +81,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
     @endif
     
     <div class="flex mx-auto w-fit justify-center p-2 bg-pink-300 border-2 border-black rounded-lg shadow-[4px_4px_0_0_#000] rotate-[-6deg]">
-        <img class="w-40" src="{{ asset('img/cacaInicio.png') }}" alt="Logo">
+        <img class="w-40" src="{{ asset('img/logo.png') }}" alt="Logo de Registro Deposiciones">
     </div>
     <form wire:submit="login" class="flex flex-col gap-2 text-black">
         <!-- Email Address -->
