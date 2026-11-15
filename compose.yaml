@@ -18,9 +18,10 @@ x-dev: &dev
 
 services:
   # Instala dependencias, prepara .env y la base de datos, y termina.
+  # Quita los \r por si Git en Windows ha convertido setup.sh a CRLF.
   setup:
     <<: *dev
-    command: sh docker/setup.sh
+    command: ["sh", "-c", 'tr -d "\r" < docker/setup.sh | sh']
 
   app:
     <<: *dev

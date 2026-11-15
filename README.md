@@ -25,7 +25,10 @@ La forma sigue los 7 tipos de la [escala de Bristol](https://es.wikipedia.org/wi
 
 ### Con Docker (recomendado)
 
-Solo necesitas [Docker](https://docs.docker.com/engine/install/) con el plugin `docker compose` y Git. No hace falta instalar PHP, Composer, Node ni pnpm.
+Solo necesitas Docker y Git. No hace falta instalar PHP, Composer, Node ni pnpm.
+
+- **Linux:** [Docker Engine](https://docs.docker.com/engine/install/) con el plugin `docker compose`. Tu usuario tiene que estar en el grupo `docker`: ejecuta `sudo usermod -aG docker $USER` y vuelve a iniciar sesión.
+- **Windows y Mac:** [Docker Desktop](https://www.docker.com/products/docker-desktop/). **Tiene que estar abierto** antes de lanzar `docker compose up`, con *Engine running* abajo a la izquierda. Si está cerrado, sale el error *unable to get image … the system cannot find the file specified*. Para no tener que abrirlo cada vez, activa *Settings → General → Start Docker Desktop when you sign in*. En Windows funciona sobre WSL 2: si te pide instalarlo o actualizarlo, ejecuta `wsl --install` o `wsl --update` en PowerShell como administrador.
 
 ```bash
 git clone https://gitlab.com/iagogitlab/pooplog.git
@@ -49,7 +52,7 @@ docker compose run --rm vite pnpm add ...          # dependencias de JavaScript
 docker compose down                                # parar
 ```
 
-> Los contenedores usan el UID y GID 1000 para que los archivos creados sean tuyos. Si tu usuario tiene otro (`id -u`), arranca con `UID=$(id -u) GID=$(id -g) docker compose up`.
+> Solo en Linux: los contenedores usan el UID y GID 1000 para que los archivos creados sean tuyos. Si tu usuario tiene otro (`id -u`), arranca con `UID=$(id -u) GID=$(id -g) docker compose up`.
 
 ### Sin Docker
 
