@@ -11,6 +11,11 @@ x-dev: &dev
   environment:
     HOME: /tmp
     npm_config_store_dir: /pnpm-store
+    # En Windows la carpeta montada tiene otro dueño y Git la rechaza
+    # ("dubious ownership"). Se marca /app como segura.
+    GIT_CONFIG_COUNT: 1
+    GIT_CONFIG_KEY_0: safe.directory
+    GIT_CONFIG_VALUE_0: /app
   volumes:
     - .:/app
     - node_modules:/app/node_modules
