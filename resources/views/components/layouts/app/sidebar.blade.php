@@ -3,6 +3,7 @@
         ['route' => 'resumen', 'icon' => 'home', 'label' => 'Resumen'],
         ['route' => 'crearDeposicion', 'icon' => 'plus', 'label' => 'Crear Deposición'],
         ['route' => 'verDeposiciones', 'icon' => 'eye', 'label' => 'Ver Deposiciones'],
+        ['route' => 'calendario', 'icon' => 'calendar-days', 'label' => 'Calendario'],
     ];
 @endphp
 
