@@ -168,26 +168,30 @@ new class extends Component
                         $seleccionado = $diaSeleccionado === $dia['fecha'];
                         //En la celda caben 3 líneas: si hay más de 3 deposiciones se muestran 2 y la línea "+N más"
                         $visibles = $total > 3 ? 2 : 3;
+
+                        //Fondo de la celda: seleccionado, con registros o vacío
+                        if ($seleccionado) {
+                            $fondo = 'bg-lime-300 shadow-[3px_3px_0_0_#000]';
+                        } elseif ($total > 0) {
+                            $fondo = 'bg-pink-200';
+                        } else {
+                            $fondo = 'bg-white';
+                        }
+
+                        //Los días que no se pueden pulsar salen atenuados y sin efecto al pasar el ratón
+                        $estado = $dia['sePuedePulsar']
+                            ? 'hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#000]'
+                            : 'opacity-40';
                     @endphp
 
                     <button type="button"
                         wire:key="dia-{{ $dia['fecha'] }}"
                         wire:click="seleccionarDia('{{ $dia['fecha'] }}')"
                         @disabled(! $dia['sePuedePulsar'])
-                        @class([
-                            'flex h-16 min-w-0 flex-col items-center overflow-hidden rounded-lg border-2 border-black p-1 transition sm:h-24 sm:p-2',
-                            'opacity-40' => ! $dia['sePuedePulsar'],
-                            'hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#000]' => $dia['sePuedePulsar'],
-                            'bg-lime-300 shadow-[3px_3px_0_0_#000]' => $seleccionado,
-                            'bg-pink-200' => ! $seleccionado && $total > 0,
-                            'bg-white' => ! $seleccionado && $total === 0,
-                        ])>
+                        class="flex h-16 min-w-0 flex-col items-center overflow-hidden rounded-lg border-2 border-black p-1 transition sm:h-24 sm:p-2 {{ $fondo }} {{ $estado }}">
                         <!-- Número del día y total de deposiciones -->
                         <div class="flex w-full items-start justify-between">
-                            <span @class([
-                                'text-xs font-black sm:text-sm',
-                                'rounded-md border-2 border-black bg-yellow-300 px-1' => $dia['esHoy'],
-                            ])>{{ $dia['numero'] }}</span>
+                            <span class="text-xs font-black sm:text-sm {{ $dia['esHoy'] ? 'rounded-md border-2 border-black bg-yellow-300 px-1' : '' }}">{{ $dia['numero'] }}</span>
 
                             @if ($total > 0)
                                 <span class="rounded-full border border-black bg-white px-1 text-[8px] font-black leading-3 sm:border-2 sm:px-1.5 sm:text-[10px] sm:leading-4">{{ $total }}</span>
@@ -246,10 +250,7 @@ new class extends Component
                         </div>
                     @else
                         <!-- Tarjetas de ancho fijo: 1 columna si solo hay una deposición, 2 si hay más -->
-                        <div @class([
-                            'grid grid-cols-1 gap-4',
-                            'sm:grid-cols-2' => $this->deposicionesDia->count() > 1,
-                        ])>
+                        <div class="grid grid-cols-1 gap-4 {{ $this->deposicionesDia->count() > 1 ? 'sm:grid-cols-2' : '' }}">
                             @foreach ($this->deposicionesDia as $deposicion)
                                 <div wire:key="detalle-{{ $deposicion->id }}" class="flex items-center gap-3 rounded-2xl border-2 border-black bg-white p-3 shadow-[3px_3px_0_0_#000] sm:w-72">
                                     <img src="{{ asset('img/forma-bristol/' . ($deposicion->color?->value ?? 'default') . '/' . $deposicion->forma?->text_images() . '.png') }}"
@@ -270,11 +271,7 @@ new class extends Component
                                             <!-- Urgencia: 4 puntos, rellenos hasta el nivel -->
                                             <div class="flex gap-1" title="Urgencia {{ $deposicion->nivel_urgencia }}">
                                                 @for ($nivel = 1; $nivel <= 4; $nivel++)
-                                                    <span @class([
-                                                        'size-2 rounded-full',
-                                                        'bg-black' => $nivel <= $deposicion->nivel_urgencia,
-                                                        'bg-white border-black border' => $nivel > $deposicion->nivel_urgencia,
-                                                    ])></span>
+                                                    <span class="size-2 rounded-full {{ $nivel <= $deposicion->nivel_urgencia ? 'bg-black' : 'bg-white border-black border' }}"></span>
                                                 @endfor
                                             </div>
                                         </div>
