@@ -142,7 +142,7 @@ new class extends Component
      En móvil la altura es fija para que no haya scroll; desde tablet es mínima y puede crecer.
      En escritorio no hay cabecera y el relleno es de 4rem. -->
 <div class="flex h-[calc(100dvh-3rem-58px)] w-full flex-col sm:h-auto sm:min-h-[calc(100dvh-3rem-58px)] lg:min-h-[calc(100dvh-4rem)]">
-    <h1 class="mb-4 text-2xl font-black">CALENDARIO DE <span class="bg-lime-300">DEPOSICIONES</span></h1>
+    <h1 class="mb-4 text-2xl font-black">CALENDARIO <span class="bg-lime-300">DEPOSICIONES</span></h1>
 
     <section class="flex min-h-0 flex-1 flex-col gap-4">
         <!-- Calendario -->
