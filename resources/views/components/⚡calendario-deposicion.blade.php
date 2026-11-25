@@ -77,10 +77,10 @@ new class extends Component
     public function deposicionesPorDia(): Collection
     {
         return Deposicion::where('id_usuario', auth()->id())
-            ->whereBetween('dia', [
-                $this->mesSeleccionado->copy()->startOfMonth()->toDateString(),
-                $this->mesSeleccionado->copy()->endOfMonth()->toDateString(),
-            ])
+            //whereDate compara solo la fecha: 'dia' se guarda con hora ('2026-09-30 00:00:00')
+            //y con un whereBetween de fechas se perdería el último día del mes
+            ->whereDate('dia', '>=', $this->mesSeleccionado->copy()->startOfMonth()->toDateString())
+            ->whereDate('dia', '<=', $this->mesSeleccionado->copy()->endOfMonth()->toDateString())
             ->orderBy('hora')
             ->get()
             ->groupBy(fn (Deposicion $deposicion) => $deposicion->dia->toDateString());

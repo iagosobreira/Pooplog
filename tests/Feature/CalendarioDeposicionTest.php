@@ -179,3 +179,18 @@ test('el popup del día se abre al seleccionarlo y se cierra con cerrarDetalle',
         ->assertSet('diaSeleccionado', null)
         ->assertDontSee('role="dialog"', false);
 });
+
+test('incluye las deposiciones del primer y del último día del mes', function () {
+    $this->actingAs($this->user);
+
+    crearDeposicionCalendario($this->user, '2026-09-01');
+    crearDeposicionCalendario($this->user, '2026-09-30');
+    crearDeposicionCalendario($this->user, '2026-10-01');
+
+    $componente = Livewire::test('calendario-deposicion')->call('reducirMes');
+    $dias = $componente->instance()->dias;
+
+    expect(diaCalendario($dias, '2026-09-01')['deposiciones'])->toHaveCount(1)
+        ->and(diaCalendario($dias, '2026-09-30')['deposiciones'])->toHaveCount(1)
+        ->and($componente->instance()->totalMes)->toBe(2);
+});
