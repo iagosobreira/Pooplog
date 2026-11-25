@@ -138,12 +138,15 @@ new class extends Component
 };
 ?>
 
-<div class="w-full">
+<!-- Ocupa todo el alto de la pantalla: se resta el relleno del layout (3rem) y la cabecera móvil (58px).
+     En móvil la altura es fija para que no haya scroll; desde tablet es mínima y puede crecer.
+     En escritorio no hay cabecera y el relleno es de 4rem. -->
+<div class="flex h-[calc(100dvh-3rem-58px)] w-full flex-col sm:h-auto sm:min-h-[calc(100dvh-3rem-58px)] lg:min-h-[calc(100dvh-4rem)]">
     <h1 class="mb-4 text-2xl font-black">CALENDARIO DE <span class="bg-lime-300">DEPOSICIONES</span></h1>
 
-    <section class="flex flex-col gap-4">
+    <section class="flex min-h-0 flex-1 flex-col gap-4">
         <!-- Calendario -->
-        <div class="min-w-0 flex flex-col rounded-lg border-2 border-black bg-white p-4 shadow-[4px_4px_0px_black]">
+        <div class="flex min-h-0 min-w-0 flex-1 flex-col rounded-lg border-2 border-black bg-white p-4 shadow-[4px_4px_0px_black]">
             <!-- Navegación de mes -->
             <div class="mb-4 flex items-center justify-between">
                 <button type="button" wire:click="reducirMes" aria-label="Mes anterior"
@@ -156,10 +159,13 @@ new class extends Component
                     class="border-2 border-black rounded-lg px-3 py-1 bg-yellow-300 font-black shadow-[2px_2px_0px_black] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-40 disabled:pointer-events-none">▶</button>
             </div>
 
-            <!-- Rejilla: 7 columnas, la primera fila son los nombres de los días -->
-            <div class="grid grid-cols-7 gap-1 sm:gap-2">
+            <!-- Rejilla: 7 columnas, la primera fila son los nombres de los días.
+                 Las semanas se reparten el alto que queda. En móvil se encogen lo necesario para caber;
+                 desde tablet miden como mínimo 6rem -->
+            <div class="grid min-h-0 flex-1 grid-cols-7 gap-1 sm:gap-2 grid-rows-[auto_repeat(var(--semanas),minmax(0,1fr))] sm:grid-rows-[auto_repeat(var(--semanas),minmax(6rem,1fr))]"
+                style="--semanas: {{ count($this->dias) / 7 }}">
                 @foreach (['L', 'M', 'X', 'J', 'V', 'S', 'D'] as $diaSemana)
-                    <div class="rounded-lg border-2 border-black bg-cyan-200 py-1 text-center text-sm font-black">{{ $diaSemana }}</div>
+                    <div class="rounded-lg border-2 border-black bg-cyan-200 py-1 text-center text-sm font-black sm:text-base">{{ $diaSemana }}</div>
                 @endforeach
 
                 @foreach ($this->dias as $dia)
@@ -188,13 +194,13 @@ new class extends Component
                         wire:key="dia-{{ $dia['fecha'] }}"
                         wire:click="seleccionarDia('{{ $dia['fecha'] }}')"
                         @disabled(! $dia['sePuedePulsar'])
-                        class="flex h-16 min-w-0 flex-col items-center overflow-hidden rounded-lg border-2 border-black p-1 transition sm:h-24 sm:p-2 {{ $fondo }} {{ $estado }}">
+                        class="flex h-full min-h-0 min-w-0 flex-col items-center overflow-hidden rounded-lg border-2 border-black p-1 transition sm:p-2 {{ $fondo }} {{ $estado }}">
                         <!-- Número del día y total de deposiciones -->
                         <div class="flex w-full items-start justify-between">
-                            <span class="text-xs font-black sm:text-sm {{ $dia['esHoy'] ? 'rounded-md border-2 border-black bg-yellow-300 px-1' : '' }}">{{ $dia['numero'] }}</span>
+                            <span class="text-sm font-black sm:text-base {{ $dia['esHoy'] ? 'rounded-md border-2 border-black bg-yellow-300 px-1' : '' }}">{{ $dia['numero'] }}</span>
 
                             @if ($total > 0)
-                                <span class="rounded-full border border-black bg-white px-1 text-[8px] font-black leading-3 sm:border-2 sm:px-1.5 sm:text-[10px] sm:leading-4">{{ $total }}</span>
+                                <span class="rounded-full border border-black bg-white px-1 text-[10px] font-black leading-3 sm:border-2 sm:px-1.5 sm:text-xs sm:leading-4">{{ $total }}</span>
                             @endif
                         </div>
 
@@ -204,14 +210,14 @@ new class extends Component
                                 @foreach ($dia['deposiciones']->take($visibles) as $deposicion)
                                     <li class="flex min-w-0 items-center gap-1"
                                         title="{{ Str::substr($deposicion->hora, 0, 5) }} · {{ $deposicion->color?->label() ?? 'Sin color' }} · {{ $deposicion->forma?->label() ?? 'Sin forma' }}">
-                                        <span class="size-2.5 shrink-0 rounded-full border border-black"
+                                        <span class="size-3 shrink-0 rounded-full border border-black"
                                             style="background-color: {{ $deposicion->color?->hex() ?? '#ffffff' }}"></span>
-                                        <span class="hidden truncate text-[10px] font-semibold leading-tight text-slate-700 sm:block sm:text-xs">{{ $deposicion->forma?->label() ?? 'Sin forma' }}</span>
+                                        <span class="hidden truncate text-xs font-semibold leading-tight text-slate-700 sm:block sm:text-sm">{{ $deposicion->forma?->label() ?? 'Sin forma' }}</span>
                                     </li>
                                 @endforeach
 
                                 @if ($total > $visibles)
-                                    <li class="whitespace-nowrap text-[10px] font-black leading-tight text-slate-700 sm:text-xs">
+                                    <li class="whitespace-nowrap text-[10px] font-semibold leading-tight text-slate-500 sm:text-xs">
                                         +{{ $total - $visibles }}<span class="hidden sm:inline"> más</span>
                                     </li>
                                 @endif
