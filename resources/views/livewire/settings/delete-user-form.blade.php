@@ -22,37 +22,52 @@ new class extends Component {
     }
 }; ?>
 
-<section class="mt-10 space-y-6">
-    <div class="relative mb-5">
-        <flux:heading>{{ __('Delete Account') }}</flux:heading>
-        <flux:subheading>{{ __('Delete your account and all of its resources') }}</flux:subheading>
-    </div>
+<section x-data="{ abierto: {{ $errors->isNotEmpty() ? 'true' : 'false' }} }"
+    class="mt-10 rounded-xl border-2 border-black bg-red-100 p-5">
+    {{-- El popup empieza abierto si hay errores, para que se vea el mensaje de contraseña incorrecta --}}
+    <h3 class="text-lg font-black text-black">Eliminar cuenta</h3>
+    <p class="mt-1 text-sm text-slate-600">Borra tu cuenta y todas tus deposiciones.</p>
 
-    <flux:modal.trigger name="confirm-user-deletion">
-        <flux:button variant="danger" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')">
-            {{ __('Delete Account') }}
-        </flux:button>
-    </flux:modal.trigger>
+    <button type="button" x-on:click="abierto = true"
+        class="mt-4 rounded-xl bg-red-400 px-6 py-2.5 font-black text-black border-2 border-black shadow-[4px_4px_0_0_#000]
+        transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#000]">
+        ELIMINAR CUENTA
+    </button>
 
-    <flux:modal name="confirm-user-deletion" :show="$errors->isNotEmpty()" focusable class="max-w-lg">
-        <form wire:submit="deleteUser" class="space-y-6">
+    <!-- Popup de confirmación -->
+    <div x-show="abierto" style="display: none" x-on:keydown.escape.window="abierto = false" x-on:click.self="abierto = false"
+        class="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
+        <form wire:submit="deleteUser" role="dialog" aria-modal="true" aria-labelledby="titulo-eliminar"
+            class="flex w-full max-w-lg flex-col gap-6 rounded-lg border-2 border-black bg-pink-200 p-6 shadow-[6px_6px_0_0_#000]">
             <div>
-                <flux:heading size="lg">{{ __('Are you sure you want to delete your account?') }}</flux:heading>
-
-                <flux:subheading>
-                    {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
-                </flux:subheading>
+                <h2 id="titulo-eliminar" class="text-xl font-black text-black">¿Seguro que quieres eliminar tu cuenta?</h2>
+                <p class="mt-2 text-sm text-slate-700">
+                    Se borrarán para siempre tu cuenta y todos tus datos. Escribe tu contraseña para confirmarlo.
+                </p>
             </div>
 
-            <flux:input wire:model="password" id="password" label="{{ __('Password') }}" type="password" name="password" />
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">
+                    Contraseña
+                    <input wire:model="password" type="password" name="password" autocomplete="current-password"
+                        class="mt-1.5 w-full rounded-xl border-2 border-black bg-white px-4 py-2.5 font-normal text-slate-800 transition [color-scheme:light] focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/20" />
+                </label>
+                @error('password')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-            <div class="flex justify-end space-x-2">
-                <flux:modal.close>
-                    <flux:button variant="filled">{{ __('Cancel') }}</flux:button>
-                </flux:modal.close>
-
-                <flux:button variant="danger" type="submit">{{ __('Delete Account') }}</flux:button>
+            <div class="flex justify-end gap-3">
+                <button type="button" x-on:click="abierto = false"
+                    class="rounded-xl bg-white px-5 py-2.5 font-black text-black border-2 border-black transition hover:-translate-y-0.5">
+                    Cancelar
+                </button>
+                <button type="submit"
+                    class="rounded-xl bg-red-400 px-5 py-2.5 font-black text-black border-2 border-black shadow-[4px_4px_0_0_#000]
+                    transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#000]">
+                    Eliminar cuenta
+                </button>
             </div>
         </form>
-    </flux:modal>
+    </div>
 </section>

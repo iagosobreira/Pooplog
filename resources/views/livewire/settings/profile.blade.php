@@ -72,42 +72,53 @@ new class extends Component {
 <section class="w-full">
     @include('partials.settings-heading')
 
-    <x-settings.layout heading="Profile" subheading="Update your name and email address">
-        <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
-            <flux:input wire:model="name" label="{{ __('Name') }}" type="text" name="name" required autofocus autocomplete="name" />
-
+    <x-settings.layout heading="Perfil" subheading="Actualiza tu nombre y tu email">
+        <form wire:submit="updateProfileInformation" class="flex w-full flex-col gap-6">
             <div>
-                <flux:input wire:model="email" label="{{ __('Email') }}" type="email" name="email" required autocomplete="email" />
-
-                @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail &&! auth()->user()->hasVerifiedEmail())
-                    <div>
-                        <p class="mt-2 text-sm text-gray-800">
-                            {{ __('Your email address is unverified.') }}
-
-                            <button
-                                wire:click.prevent="resendVerificationNotification"
-                                class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                            >
-                                {{ __('Click here to re-send the verification email.') }}
-                            </button>
-                        </p>
-
-                        @if (session('status') === 'verification-link-sent')
-                            <p class="mt-2 text-sm font-medium text-green-600">
-                                {{ __('A new verification link has been sent to your email address.') }}
-                            </p>
-                        @endif
-                    </div>
-                @endif
+                <label class="block text-sm font-semibold text-slate-700">
+                    Nombre
+                    <input wire:model="name" type="text" name="name" required autofocus autocomplete="name"
+                        class="mt-1.5 w-full rounded-xl border-2 border-black bg-white px-4 py-2.5 font-normal text-slate-800 transition [color-scheme:light] focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/20" />
+                </label>
+                @error('name')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
-            <div class="flex items-center gap-4">
-                <div class="flex items-center justify-end">
-                    <flux:button variant="primary" type="submit" class="w-full">{{ __('Save') }}</flux:button>
-                </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">
+                    Email
+                    <input wire:model="email" type="email" name="email" required autocomplete="email"
+                        class="mt-1.5 w-full rounded-xl border-2 border-black bg-white px-4 py-2.5 font-normal text-slate-800 transition [color-scheme:light] focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/20" />
+                </label>
+                @error('email')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-                <x-action-message class="me-3" on="profile-updated">
-                    {{ __('Saved.') }}
+            @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! auth()->user()->hasVerifiedEmail())
+                <div class="rounded-xl border-2 border-black bg-yellow-300 p-3 text-sm text-black">
+                    <p>
+                        Tu email no está verificado.
+                        <button wire:click.prevent="resendVerificationNotification" class="font-semibold underline">
+                            Pulsa aquí para reenviar el email de verificación.
+                        </button>
+                    </p>
+
+                    @if (session('status') === 'verification-link-sent')
+                        <p class="mt-2 font-semibold">Te hemos enviado un nuevo enlace de verificación.</p>
+                    @endif
+                </div>
+            @endif
+
+            <div class="flex items-center gap-4">
+                <button type="submit" class="rounded-xl bg-lime-300 px-6 py-2.5 font-black text-black border-2 border-black shadow-[4px_4px_0_0_#000]
+                transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#000]">
+                    GUARDAR
+                </button>
+
+                <x-action-message class="rounded-lg border-2 border-black bg-lime-300 px-2 py-1 font-semibold text-black" on="profile-updated">
+                    Guardado
                 </x-action-message>
             </div>
         </form>

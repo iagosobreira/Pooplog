@@ -40,43 +40,49 @@ new class extends Component {
 <section class="w-full">
     @include('partials.settings-heading')
 
-    <x-settings.layout heading="Update password" subheading="Ensure your account is using a long, random password to stay secure">
-        <form wire:submit="updatePassword" class="mt-6 space-y-6">
-            <flux:input
-                wire:model="current_password"
-                id="update_password_current_passwordpassword"
-                label="{{ __('Current password') }}"
-                type="password"
-                name="current_password"
-                required
-                autocomplete="current-password"
-            />
-            <flux:input
-                wire:model="password"
-                id="update_password_password"
-                label="{{ __('New password') }}"
-                type="password"
-                name="password"
-                required
-                autocomplete="new-password"
-            />
-            <flux:input
-                wire:model="password_confirmation"
-                id="update_password_password_confirmation"
-                label="{{ __('Confirm Password') }}"
-                type="password"
-                name="password_confirmation"
-                required
-                autocomplete="new-password"
-            />
+    <x-settings.layout heading="Contraseña" subheading="Usa una contraseña larga y difícil de adivinar para mantener tu cuenta segura">
+        <form wire:submit="updatePassword" class="flex flex-col gap-6">
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">
+                    Contraseña actual
+                    <input wire:model="current_password" type="password" name="current_password" required autocomplete="current-password"
+                        class="mt-1.5 w-full rounded-xl border-2 border-black bg-white px-4 py-2.5 font-normal text-slate-800 transition [color-scheme:light] focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/20" />
+                </label>
+                @error('current_password')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">
+                    Nueva contraseña
+                    <input wire:model="password" type="password" name="password" required autocomplete="new-password"
+                        class="mt-1.5 w-full rounded-xl border-2 border-black bg-white px-4 py-2.5 font-normal text-slate-800 transition [color-scheme:light] focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/20" />
+                </label>
+                @error('password')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">
+                    Confirmar contraseña
+                    <input wire:model="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
+                        class="mt-1.5 w-full rounded-xl border-2 border-black bg-white px-4 py-2.5 font-normal text-slate-800 transition [color-scheme:light] focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/20" />
+                </label>
+                @error('password_confirmation')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
             <div class="flex items-center gap-4">
-                <div class="flex items-center justify-end">
-                    <flux:button variant="primary" type="submit" class="w-full">{{ __('Save') }}</flux:button>
-                </div>
+                <button type="submit" class="rounded-xl bg-lime-300 px-6 py-2.5 font-black text-black border-2 border-black shadow-[4px_4px_0_0_#000]
+                transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#000]">
+                    GUARDAR
+                </button>
 
-                <x-action-message class="me-3" on="password-updated">
-                    {{ __('Saved.') }}
+                <x-action-message class="rounded-lg border-2 border-black bg-lime-300 px-2 py-1 font-semibold text-black" on="password-updated">
+                    Guardado
                 </x-action-message>
             </div>
         </form>

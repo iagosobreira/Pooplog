@@ -41,7 +41,7 @@
                 </a>
 
                 <nav class="grid gap-1">
-                    <span class="px-3 text-xs font-medium text-slate-500">Platform</span>
+                    <span class="px-3 text-xs font-medium text-slate-500">Menú</span>
 
                     @foreach ($navigationLinks as $navigationLink)
                         @php($isCurrent = request()->routeIs($navigationLink['route']))
@@ -97,7 +97,7 @@
 
                         <a href="/settings/profile" wire:navigate class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-cyan-200 hover:text-black">
                             <flux:icon.cog class="size-5 text-slate-400" />
-                            Settings
+                            Ajustes
                         </a>
 
                         <hr class="my-1 border-slate-100" />
@@ -106,7 +106,7 @@
                             @csrf
                             <button type="submit" class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-red-300 hover:text-black">
                                 <flux:icon.arrow-right-start-on-rectangle class="size-5 text-slate-400" />
-                                {{ __('Log Out') }}
+                                Cerrar sesión
                             </button>
                         </form>
                     </div>
@@ -156,7 +156,7 @@
 
                             <a href="/settings/profile" wire:navigate class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-cyan-200 hover:text-black">
                                 <flux:icon.cog class="size-5 text-slate-400" />
-                                Settings
+                                Ajustes
                             </a>
 
                             <hr class="my-1 border-slate-100" />
@@ -165,7 +165,7 @@
                                 @csrf
                                 <button type="submit" class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-red-300 hover:text-black">
                                     <flux:icon.arrow-right-start-on-rectangle class="size-5 text-slate-400" />
-                                    {{ __('Log Out') }}
+                                    Cerrar sesión
                                 </button>
                             </form>
                         </div>
