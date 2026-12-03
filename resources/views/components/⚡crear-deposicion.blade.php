@@ -5,6 +5,7 @@ use App\Enums\ColorDeposicion;
 use App\Enums\FormaDeposicion;
 use App\Models\Deposicion;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 new class extends Component
 {
@@ -48,8 +49,8 @@ new class extends Component
             'dia' => 'required|date',
             'hora' => 'required',
             'nivel_urgencia' => 'required|integer|min:1|max:5',
-            'forma' => 'nullable|string',
-            'color' => 'nullable|string',
+            'forma' => ['nullable', Rule::enum(FormaDeposicion::class)],
+            'color' => ['nullable', Rule::enum(ColorDeposicion::class)],
             'descripcion' => 'nullable|string',
         ]);
 

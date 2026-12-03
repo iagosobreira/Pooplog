@@ -69,11 +69,13 @@ new class extends Component
         $filtros = $this->filtrosAplicados;
         $query = Deposicion::where('id_usuario', Auth::id());
 
+        //whereDate compara solo la fecha: 'dia' se guarda con hora ('2026-10-31 00:00:00')
+        //y con un where normal el filtro 'Hasta' dejaría fuera el último día
         if (! empty($filtros['fechaInicio'])) {
-            $query->where('dia', '>=', $filtros['fechaInicio']);
+            $query->whereDate('dia', '>=', $filtros['fechaInicio']);
         }
         if (! empty($filtros['fechaFin'])) {
-            $query->where('dia', '<=', $filtros['fechaFin']);
+            $query->whereDate('dia', '<=', $filtros['fechaFin']);
         }
         if (! empty($filtros['color'])) {
             $query->where('color', $filtros['color']);
