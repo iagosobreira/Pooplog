@@ -156,7 +156,7 @@ new class extends Component
 ?>
 
 <div>
-    <h1 class="text-2xl font-black ">RESUMEN DE <span class="bg-yellow-300">DEPOSICIÓN</span></h1>
+    <h1 class="text-2xl font-black tracking-tight">RESUMEN DE <span class="bg-yellow-300">DEPOSICIÓN</span></h1>
     <section class="grid grid-cols-1 lg:grid-cols-3 lg:auto-rows-fr gap-4">
         <!--Contenedor de la gráfica de colores y deposición habitual-->
         <div class="min-w-0 flex flex-col gap-4 border-2 border-black p-4 rounded-lg bg-pink-200 items-center shadow-[4px_4px_0px_black]">

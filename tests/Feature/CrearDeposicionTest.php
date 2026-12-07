@@ -88,11 +88,11 @@ test('valida los campos obligatorios y el formato', function (string $campo, mix
     'hora vacía' => ['hora', '', 'required'],
     'urgencia vacía' => ['nivel_urgencia', '', 'required'],
     'urgencia menor que 1' => ['nivel_urgencia', 0, 'min'],
-    'urgencia mayor que 5' => ['nivel_urgencia', 6, 'max'],
+    'urgencia mayor que 4' => ['nivel_urgencia', 5, 'max'],
     'urgencia no entera' => ['nivel_urgencia', 'mucha', 'integer'],
 ]);
 
-test('acepta todos los niveles de urgencia del 1 al 5', function (int $nivel) {
+test('acepta todos los niveles de urgencia del 1 al 4', function (int $nivel) {
     $this->actingAs(User::factory()->create());
 
     Livewire::test('crear-deposicion')
@@ -101,7 +101,7 @@ test('acepta todos los niveles de urgencia del 1 al 5', function (int $nivel) {
         ->assertHasNoErrors();
 
     expect(Deposicion::sole()->nivel_urgencia)->toBe($nivel);
-})->with([1, 2, 3, 4, 5]);
+})->with([1, 2, 3, 4]);
 
 test('rechaza una forma o un color que no existen en el enum', function (string $campo) {
     $this->actingAs(User::factory()->create());

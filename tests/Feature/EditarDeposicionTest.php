@@ -84,7 +84,7 @@ test('editar actualiza todos los campos, deja el mensaje flash y no cambia el du
     Livewire::test('crear-deposicion', ['deposicion' => $deposicion])
         ->set('dia', '2026-10-02')
         ->set('hora', '18:15')
-        ->set('nivel_urgencia', 5)
+        ->set('nivel_urgencia', 4)
         ->set('forma', 'Pastosa')
         ->set('color', 'Amarilla')
         ->call('guardarDeposicion')
@@ -95,7 +95,7 @@ test('editar actualiza todos los campos, deja el mensaje flash y no cambia el du
     expect($deposicion->id_usuario)->toBe($user->id)
         ->and($deposicion->dia->toDateString())->toBe('2026-10-02')
         ->and(substr($deposicion->hora, 0, 5))->toBe('18:15')
-        ->and($deposicion->nivel_urgencia)->toBe(5)
+        ->and($deposicion->nivel_urgencia)->toBe(4)
         ->and($deposicion->forma)->toBe(FormaDeposicion::Pastosa)
         ->and($deposicion->color)->toBe(ColorDeposicion::Amarilla)
         ->and(session('mensaje'))->toBe('Deposición actualizada con éxito.');

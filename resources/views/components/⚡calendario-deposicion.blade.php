@@ -142,7 +142,7 @@ new class extends Component
      En móvil la altura es fija para que no haya scroll; desde tablet es mínima y puede crecer.
      En escritorio no hay cabecera y el relleno es de 4rem. -->
 <div class="flex h-[calc(100dvh-3rem-58px)] w-full flex-col sm:h-auto sm:min-h-[calc(100dvh-3rem-58px)] lg:min-h-[calc(100dvh-4rem)]">
-    <h1 class="mb-4 text-2xl font-black">CALENDARIO <span class="bg-lime-300">DEPOSICIONES</span></h1>
+    <h1 class="mb-4 text-2xl font-black tracking-tight">CALENDARIO <span class="bg-lime-300">DEPOSICIONES</span></h1>
 
     <section class="flex min-h-0 flex-1 flex-col gap-4">
         <!-- Calendario -->
@@ -246,7 +246,7 @@ new class extends Component
                 <!-- Si hay muchas deposiciones, se hace scroll dentro del popup -->
                 <div class="overflow-y-auto p-1 pb-2 pr-2">
                     @if ($this->deposicionesDia->isEmpty())
-                        <div class="flex flex-col items-center gap-3 rounded-2xl border-2 border-black bg-white p-4 text-center sm:w-72">
+                        <div class="flex flex-col items-center gap-3 rounded-2xl border-2 border-black bg-white p-4 text-center sm:w-72 lg:w-80">
                             <p class="text-sm text-slate-600">No hay deposiciones este día.</p>
                             <a href="{{ route('crearDeposicion') }}" wire:navigate
                                 class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-black bg-lime-300 px-4 py-2 font-black text-black shadow-[4px_4px_0_0_#000] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#000]">
@@ -258,21 +258,21 @@ new class extends Component
                         <!-- Tarjetas de ancho fijo: 1 columna si solo hay una deposición, 2 si hay más -->
                         <div class="grid grid-cols-1 gap-4 {{ $this->deposicionesDia->count() > 1 ? 'sm:grid-cols-2' : '' }}">
                             @foreach ($this->deposicionesDia as $deposicion)
-                                <div wire:key="detalle-{{ $deposicion->id }}" class="flex items-center gap-3 rounded-2xl border-2 border-black bg-white p-3 shadow-[3px_3px_0_0_#000] sm:w-72">
+                                <div wire:key="detalle-{{ $deposicion->id }}" class="flex items-center gap-3 rounded-2xl border-2 border-black bg-white p-3 shadow-[3px_3px_0_0_#000] sm:w-72 lg:w-80 lg:gap-4 lg:p-4">
                                     <img src="{{ asset('img/forma-bristol/' . ($deposicion->color?->value ?? 'default') . '/' . $deposicion->forma?->text_images() . '.png') }}"
                                         alt="Imagen de la deposición"
-                                        class="size-14 shrink-0 rounded-lg border-2 border-black bg-pink-100 object-contain p-1">
+                                        class="size-14 shrink-0 rounded-lg border-2 border-black bg-pink-100 object-contain p-1 lg:size-20">
 
                                     <div class="flex min-w-0 flex-1 flex-col gap-1">
                                         <div class="flex items-center justify-between">
-                                            <span class="font-black">{{ Str::substr($deposicion->hora, 0, 5) }}</span>
+                                            <span class="font-black lg:text-lg">{{ Str::substr($deposicion->hora, 0, 5) }}</span>
                                             <a href="{{ route('editarDeposicion', $deposicion) }}" wire:navigate title="Editar deposición"
                                                 class="flex size-8 items-center justify-center rounded-full bg-white/90 text-slate-400 shadow-sm ring-1 ring-slate-200 transition hover:bg-amber-400 hover:text-white hover:ring-amber-400">
                                                 <flux:icon.pencil class="size-4" />
                                             </a>
                                         </div>
-                                        <p class="truncate text-sm font-semibold">{{ $deposicion->forma?->label() ?? 'Sin forma' }}</p>
-                                        <div class="flex items-center justify-between text-xs text-slate-600">
+                                        <p class="truncate text-sm font-semibold lg:text-base">{{ $deposicion->forma?->label() ?? 'Sin forma' }}</p>
+                                        <div class="flex items-center justify-between text-xs text-slate-600 lg:text-sm">
                                             <span>{{ $deposicion->color?->label() ?? 'Sin color' }}</span>
                                             <!-- Urgencia: 4 puntos, rellenos hasta el nivel -->
                                             <div class="flex gap-1" title="Urgencia {{ $deposicion->nivel_urgencia }}">

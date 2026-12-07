@@ -66,7 +66,7 @@ test('sin filtros descarga todas las deposiciones del usuario', function () {
 
 test('aplica los filtros de color, forma y urgencia a la descarga', function (string $propiedad, mixed $valor) {
     $user = User::factory()->create();
-    crearDeposicion($user, ['color' => 'Verde', 'forma' => 'Liquida', 'nivel_urgencia' => 5, 'descripcion' => 'coincide']);
+    crearDeposicion($user, ['color' => 'Verde', 'forma' => 'Liquida', 'nivel_urgencia' => 4, 'descripcion' => 'coincide']);
     crearDeposicion($user, ['color' => 'Marron', 'forma' => 'Ideal', 'nivel_urgencia' => 1, 'descripcion' => 'no-coincide']);
 
     $this->actingAs($user);
@@ -77,7 +77,7 @@ test('aplica los filtros de color, forma y urgencia a la descarga', function (st
 })->with([
     'color' => ['filtroColorDeposicion', 'Verde'],
     'forma' => ['filtroFormaDeposicion', 'Liquida'],
-    'urgencia' => ['filtroUrgencia', 5],
+    'urgencia' => ['filtroUrgencia', 4],
 ]);
 
 test('sin deposiciones genera un HTML válido', function () {

@@ -134,7 +134,7 @@ new class extends Component
     <!-- Cabecera -->
     <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1 class="text-3xl  font-extrabold tracking-tight text-slate-900 sm:text-4xl">MIS <span class="bg-cyan-300 p-1">DEPOSICIONES</span></h1>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">MIS <span class="bg-cyan-300 p-1">DEPOSICIONES</span></h1>
             <p class="mt-1 text-sm text-slate-500">
                 {{ $this->deposiciones->total() }} {{ $this->deposiciones->total() === 1 ? 'registro' : 'registros' }} en total
             </p>

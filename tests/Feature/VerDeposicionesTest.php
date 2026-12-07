@@ -66,7 +66,7 @@ test('pagina de 6 en 6', function () {
 test('filtra por cada criterio por separado', function (string $propiedad, mixed $valor, array $esperadas) {
     deposicionDe($this->user, ['dia' => '2026-10-01', 'color' => 'Marron', 'forma' => 'Ideal', 'nivel_urgencia' => 1, 'descripcion' => 'a']);
     deposicionDe($this->user, ['dia' => '2026-10-05', 'color' => 'Verde', 'forma' => 'Liquida', 'nivel_urgencia' => 3, 'descripcion' => 'b']);
-    deposicionDe($this->user, ['dia' => '2026-10-10', 'color' => 'Roja', 'forma' => 'Grumosa', 'nivel_urgencia' => 5, 'descripcion' => 'c']);
+    deposicionDe($this->user, ['dia' => '2026-10-10', 'color' => 'Roja', 'forma' => 'Grumosa', 'nivel_urgencia' => 4, 'descripcion' => 'c']);
 
     $componente = Livewire::test('ver-deposicion')
         ->set($propiedad, $valor)

@@ -48,7 +48,7 @@ new class extends Component
         $this->validate([
             'dia' => 'required|date',
             'hora' => 'required',
-            'nivel_urgencia' => 'required|integer|min:1|max:5',
+            'nivel_urgencia' => 'required|integer|min:1|max:4',
             'forma' => ['nullable', Rule::enum(FormaDeposicion::class)],
             'color' => ['nullable', Rule::enum(ColorDeposicion::class)],
             'descripcion' => 'nullable|string',
@@ -90,7 +90,7 @@ new class extends Component
                 <flux:icon.plus class="size-5 lg:size-7" />
             @endif
         </span>
-        <h1 class="text-3xl font-extrabold tracking-tight uppercase text-slate-900 sm:text-4xl">{{ $deposicion ? 'Editar' : 'Nueva' }} <span class="bg-pink-300 px-1">deposición</span></h1>
+        <h1 class="text-2xl font-extrabold tracking-tight uppercase text-slate-900">{{ $deposicion ? 'Editar' : 'Nueva' }} <span class="bg-pink-300 px-1">deposición</span></h1>
         <p class="max-w-md text-sm text-slate-500">Rellena los detalles para llevar un registro completo de tu salud intestinal.</p>
     </header>
     <div class="my-8 w-full rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-10">
