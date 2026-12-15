@@ -31,8 +31,8 @@ Solo necesitas Docker y Git. No hace falta instalar PHP, Composer, Node ni pnpm.
 - **Windows y Mac:** [Docker Desktop](https://www.docker.com/products/docker-desktop/). **Tiene que estar abierto** antes de lanzar `docker compose up`, con *Engine running* abajo a la izquierda. Si está cerrado, sale el error *unable to get image … the system cannot find the file specified*. Para no tener que abrirlo cada vez, activa *Settings → General → Start Docker Desktop when you sign in*. En Windows funciona sobre WSL 2: si te pide instalarlo o actualizarlo, ejecuta `wsl --install` o `wsl --update` en PowerShell como administrador.
 
 ```bash
-git clone https://gitlab.com/iagogitlab/pooplog.git
-cd pooplog
+git clone https://github.com/iagosobreira/Pooplog.git
+cd Pooplog
 docker compose up
 ```
 
@@ -68,8 +68,8 @@ docker compose down                                # parar
 1. Clona el repositorio y entra en la carpeta:
 
    ```bash
-   git clone https://gitlab.com/iagogitlab/pooplog.git
-   cd pooplog
+   git clone https://github.com/iagosobreira/Pooplog.git
+   cd Pooplog
    ```
 
 2. Instala las dependencias de PHP y de JavaScript:
