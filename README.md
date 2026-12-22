@@ -1,4 +1,4 @@
-# Proyecto Deposiciones
+# Proyecto Pooplog
 
 Aplicación web para registrar y analizar tus deposiciones: cuándo, de qué forma, de qué color y con qué urgencia. Cada usuario tiene su propio historial privado, con gráficas para ver la evolución en el tiempo.
 
